@@ -1,0 +1,35 @@
+create table if not exists categories(id text primary key,name text unique not null,description text not null,image text not null,position serial);
+create table if not exists products(id text primary key,name text not null,category text references categories(name) on update cascade,description text not null,source text,verification text,published boolean,featured boolean,updated_at timestamptz default now());
+create index if not exists category_index on products(category,published);
+create table if not exists specifications(product text references products on delete cascade,label text,value text,primary key(product,label));
+create table if not exists variants(product text references products on delete cascade,value text,primary key(product,value));
+create table if not exists applications(product text references products on delete cascade,value text,primary key(product,value));
+create table if not exists images(product text references products on delete cascade,value text,position int,primary key(product,value));
+create table if not exists models(product text primary key references products on delete cascade,value text);
+create table if not exists documents(product text primary key references products on delete cascade,value text);
+create table if not exists accessories(product text references products on delete cascade,value text references products on delete cascade,primary key(product,value));
+create table if not exists assets(id uuid primary key default gen_random_uuid(),mime text,bytes bytea,created_at timestamptz default now());
+create table if not exists faq(id text primary key,data jsonb not null,created_at timestamptz default now());
+create table if not exists article(id text primary key,data jsonb not null,created_at timestamptz default now());
+create table if not exists market(id text primary key,data jsonb not null,created_at timestamptz default now());
+create table if not exists certificate(id text primary key,data jsonb not null,created_at timestamptz default now());
+create table if not exists settings(id text primary key,data jsonb not null,created_at timestamptz default now());
+create table if not exists roles(name text primary key);
+insert into roles values ('admin'),('sales') on conflict do nothing;
+create table if not exists staff(email text primary key,hash text not null,role text references roles not null);
+create table if not exists sessions(id text primary key,staff text references staff on delete cascade,expires timestamptz);
+create table if not exists customers(id uuid primary key default gen_random_uuid(),name text,company text,email text,country text,phone text,whatsapp text,created_at timestamptz default now());
+create table if not exists enquiries(ref text primary key,customer uuid references customers,type text,details jsonb,status text default 'New',assignee text default '',notes text default '',created_at timestamptz default now());
+create index if not exists enquiry_index on enquiries(status,created_at desc);
+create index if not exists customer_email on customers(email);
+create table if not exists enquiry_items(id bigserial primary key,ref text references enquiries on delete cascade,product text references products on delete set null,name text,variant text,quantity integer check(quantity>0),unit text,custom text,sample boolean);
+create index if not exists items_index on enquiry_items(ref);
+create table if not exists sample_requests(ref text primary key references enquiries on delete cascade);
+create table if not exists subscribers(email text primary key,created_at timestamptz default now());
+create table if not exists audit(id bigserial primary key,actor text,action text,subject text,created_at timestamptz default now());
+create table if not exists limits(key text primary key,hits int,until_time timestamptz);
+create table if not exists outbox(ref text references enquiries on delete cascade,recipient text,sent_at timestamptz,primary key(ref,recipient));
+do $$ declare t text; begin
+foreach t in array array['categories','products','specifications','variants','applications','images','models','documents','accessories','assets','faq','article','market','certificate','settings','roles','staff','sessions','customers','enquiries','enquiry_items','sample_requests','subscribers','audit','limits','outbox'] loop
+execute format('alter table %I enable row level security',t);
+end loop; end $$;

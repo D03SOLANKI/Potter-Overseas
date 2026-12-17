@@ -1,0 +1,8 @@
+.local
+tmp
+output
+.env*
+node_modules
+.next
+scripts/*.cjs
+*.tsbuildinfo

@@ -1,0 +1,62 @@
+[
+  {
+    "id": "plates",
+    "name": "Plates",
+    "description": "Round, oval and divided plates for everything from a small tasting to a full meal.",
+    "image": "/plate.webp"
+  },
+  {
+    "id": "bowls",
+    "name": "Bowls",
+    "description": "Portion soups, salads and desserts in moulded sugarcane fibre.",
+    "image": "/bowl.webp"
+  },
+  {
+    "id": "food-containers",
+    "name": "Food Containers",
+    "description": "Portion takeaway meals and prepare chilled displays.",
+    "image": "/container.webp"
+  },
+  {
+    "id": "pet-dome-lids",
+    "name": "PET Dome Lids",
+    "description": "Clear covers for displaying prepared food.",
+    "image": "/lid.webp"
+  },
+  {
+    "id": "meal-trays",
+    "name": "Meal Trays",
+    "description": "Keep sides and main dishes separate in one tray.",
+    "image": "/meal.webp"
+  },
+  {
+    "id": "meat-trays",
+    "name": "Meat Trays",
+    "description": "Compare laminated and plain fibre formats for retail counters.",
+    "image": "/meat.webp"
+  },
+  {
+    "id": "clamshells",
+    "name": "Clamshells",
+    "description": "Hinged boxes for burgers, takeaway and delivery.",
+    "image": "/box.webp"
+  },
+  {
+    "id": "paper-cups",
+    "name": "Paper Cups",
+    "description": "Single wall, double wall, ripple and ice cream formats.",
+    "image": "/cup.webp"
+  },
+  {
+    "id": "cutlery",
+    "name": "Cutlery",
+    "description": "Individual utensils and ready-to-serve kits.",
+    "image": "/cutlery.webp"
+  },
+  {
+    "id": "pla-straws",
+    "name": "PLA Straws",
+    "description": "Straight, shaped and wrapped formats for cold drink service.",
+    "image": "/straw.webp"
+  }
+]
